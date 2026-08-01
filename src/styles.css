@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+  --ink: #14201c;
+  --muted: #4a5c54;
+  --paper: #f3f6f2;
+  --panel: rgba(244, 248, 245, 0.92);
+  --line: rgba(20, 32, 28, 0.12);
+  --accent: #1f6f54;
+  --accent-deep: #0f3d2e;
+  --warm: #e7c28a;
+  --danger: #b42318;
+  --ok: #157a4b;
+  --shadow: 0 18px 50px rgba(15, 35, 28, 0.18);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.45;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #d9ebe1 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #f0e2c4 0%, transparent 50%),
+    linear-gradient(180deg, #eef4ef 0%, #f7f4ec 55%, #e8efe9 100%);
+}
+
+a {
+  color: inherit;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92em;
+}
+
+.page {
+  min-height: 100dvh;
+}
+
+.home {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.home-header h1,
+.ar-top h1,
+.error-page h1 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 8vw, 3.6rem);
+  line-height: 0.95;
+  margin: 0.15rem 0 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.lede,
+.experience-item p,
+.ar-gate p,
+.error-page p,
+.steps {
+  color: var(--muted);
+}
+
+.experience-list {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.experience-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.experience-item h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+.experience-item p {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem !important;
+  color: var(--accent-deep) !important;
+}
+
+.qr-thumb,
+.qr-preview {
+  display: block;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 0.4rem;
+  object-fit: contain;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--accent-deep);
+  background: transparent;
+  color: var(--accent-deep);
+  text-decoration: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  width: 100%;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.ar-page {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  height: 100dvh;
+  height: 100svh;
+}
+
+/* Own stacking context so MindAR's video (z-index: -2) stays visible
+   above this layer instead of falling behind the page background. */
+.ar-viewport {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  z-index: 0;
+  isolation: isolate;
+}
+
+.ar-viewport video {
+  z-index: 0 !important;
+  background: #000;
+}
+
+.ar-viewport canvas {
+  z-index: 1 !important;
+  background: transparent !important;
+}
+
+.ar-chrome {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  padding: max(0.85rem, env(safe-area-inset-top)) 1rem
+    max(1rem, env(safe-area-inset-bottom));
+}
+
+.ar-top,
+.ar-gate,
+.ar-controls {
+  pointer-events: auto;
+}
+
+.ar-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  color: white;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+.ar-top h1 {
+  color: white;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.back-link {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.ar-gate,
+.ar-controls {
+  margin-top: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 1.1rem;
+}
+
+.ar-gate {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.ar-gate p {
+  margin: 0;
+  max-width: 28ch;
+}
+
+.status {
+  margin: 0 0 0.85rem;
+  font-weight: 600;
+}
+
+.status-tracking {
+  color: var(--ok);
+}
+
+.status-lost,
+.status-starting {
+  color: var(--accent-deep);
+}
+
+.status-error {
+  color: var(--danger);
+}
+
+.skins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skin {
+  min-height: 40px;
+  padding: 0.45rem 0.8rem 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  background: white;
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.skin::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--skin-swatch, #c4c4c4);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.skin.active {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 700;
+}
+
+.error-page {
+  display: grid;
+  place-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .experience-item {
+    grid-template-columns: 1fr;
+  }
+
+  .qr-thumb {
+    width: 120px;
+    height: 120px;
+  }
+}
